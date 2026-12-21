@@ -30,7 +30,7 @@ loss_fn = nn.CrossEntropyLoss() #funtion that measures mistakes
 optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
 
 #TRAINING LOOP
-for epoch in range(5):
+for epoch in range(20):
     model.train()
     for x, y in train_loader:
         x, y = x.to(device), y.to(device)
