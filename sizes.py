@@ -61,7 +61,7 @@ for name, c in [("small", 8), ("medium", 16), ("large", 32)]:
         torch.manual_seed(seed)
         model = build_model(c).to(device)
         accs.append(train_model(model))
-        torch.save(model.state_dict(), f"{name}_{seed}.pt")
+        torch.save(model.state_dict(), f"models/{name}_{seed}.pt")
     average = sum(accs) / len(accs)
     results.append((name, count_weights(model), average, min(accs), max(accs)))
 

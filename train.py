@@ -46,4 +46,4 @@ for epoch in range(20):
             correct += (model(x.to(device)).argmax(1).cpu() == y).sum().item()
     print(f"epoch {epoch+1}: last loss {loss.item():.3f}, val accuracy {correct/len(val_set):.1%}")
 
-torch.save(model.state_dict(), "baseline.pt")
+torch.save(model.state_dict(), "models/baseline.pt")

@@ -45,7 +45,7 @@ for name, c in [("small", 8), ("medium", 16), ("large", 32)]:
     befores, afters = [], []
     for seed in [42, 1, 2]:
         model = build_model(c)
-        model.load_state_dict(torch.load(f"{name}_{seed}.pt", map_location="cpu"))
+        model.load_state_dict(torch.load(f"models/{name}_{seed}.pt", map_location="cpu"))
         befores.append(accuracy(model))
         round_model(model)
         afters.append(accuracy(model))

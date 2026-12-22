@@ -20,7 +20,7 @@ model = nn.Sequential(
     nn.AdaptiveAvgPool2d(1), nn.Flatten(),
     nn.Linear(32, 10),
 ).to(device)
-model.load_state_dict(torch.load("baseline.pt", map_location=device))
+model.load_state_dict(torch.load("models/baseline.pt", map_location=device))
 model.eval()
 
 #COLLECT EVERY GUESS
@@ -54,5 +54,5 @@ for i in range(10):
                 color="white" if cm[i, j] > cm.max()/2 else "black")
         
 plt.tight_layout()
-plt.savefig("confusion.png")
+plt.savefig("results/confusion.png")
 plt.show()
