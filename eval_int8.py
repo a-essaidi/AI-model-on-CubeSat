@@ -1,0 +1,23 @@
+import onnxruntime as ort
+import torch
+from torch.utils.data import DataLoader, random_split
+from torchvision import datasets, transforms
+
+data = datasets.EuroSAT(root="data", download=False, transform=transforms.ToTensor())
+gen = torch.Generator().manual_seed(42)
+train_set, val_set, test_set = random_split(data, [0.7, 0.15, 0.15], generator=gen)
+val_loader = DataLoader(val_set, batch_size=1)
+
+def onnx_accuracy(path):
+    session = ort.InferenceSession(path)
+    name = session.get_inputs()[0].name
+    correct = 0
+    for x, y in val_loader:
+        out = session.run(None, {name: x.numpy()})[0]
+        correct += (out.argmax(axis=1) == y.numpy()).sum()
+    return correct / len(val_set)
+
+for size in ["small", "medium", "large"]:
+    before = onnx_accuracy(f"onnx/{size}.onnx")
+    after = onnx_accuracy(f"onnx/{size}_int8.onnx")
+    print(size, f"float {before:.1%}   int8 {after:.1%}")
